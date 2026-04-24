@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Kasir Sederhana</title>
+    <style>
+        /* CSS: Mengatur tampilan agar rapi */
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 20px; }
+        .container { max-width: 600px; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); margin: auto; }
+        h2 { text-align: center; color: #333; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background-color: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; margin-top: 10px; }
+        button:hover { background-color: #218838; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        table, th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #f8f9fa; }
+        .total-section { margin-top: 20px; font-size: 18px; font-weight: bold; text-align: right; }
+        .btn-print { background-color: #007bff; }
+        .btn-print:hover { background-color: #0069d9; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Kasir Toko Sederhana</h2>
+    
+    <!-- Input Barang -->
+    <div class="form-group">
+        <label>Nama Barang:</label>
+        <input type="text" id="namaBarang" placeholder="Contoh: Kopi">
+    </div>
+    <div class="form-group">
+        <label>Harga Satuan (Rp):</label>
+        <input type="number" id="hargaBarang" placeholder="0">
+    </div>
+    <div class="form-group">
+        <label>Jumlah Beli:</label>
+        <input type="number" id="jumlahBarang" placeholder="0">
+    </div>
+    <button onclick="tambahBarang()">Tambah ke Keranjang</button>
+
+    <!-- Tabel Daftar Belanja -->
+    <table id="tabelKasir">
+        <thead>
+            <tr>
+                <th>Barang</th>
+                <th>Harga</th>
+                <th>Qty</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody id="daftarBelanja"></tbody>
+    </table>
+
+    <div class="total-section">
+        Total: Rp <span id="totalHarga">0</span>
+    </div>
+
+    <button class="btn-print" onclick="window.print()">Cetak Struk</button>
+</div>
+
+<script>
+    // JavaScript: Menghitung transaksi secara dinamis
+    let totalSemua = 0;
+
+    function tambahBarang() {
+        // Ambil nilai dari input
+        const nama = document.getElementById("namaBarang").value;
+        const harga = parseFloat(document.getElementById("hargaBarang").value);
+        const jumlah = parseInt(document.getElementById("jumlahBarang").value);
+
+        // Validasi input sederhana
+        if (nama === "" || isNaN(harga) || isNaN(jumlah)) {
+            alert("Harap isi semua data barang!");
+            return;
+        }
+
+        const subtotal = harga * jumlah;
+        totalSemua += subtotal;
+
+        // Tambahkan baris baru ke tabel
+        const table = document.getElementById("daftarBelanja");
+        const row = table.insertRow();
+        row.innerHTML = `
+            <td>${nama}</td>
+            <td>${harga.toLocaleString('id-ID')}</td>
+            <td>${jumlah}</td>
+            <td>${subtotal.toLocaleString('id-ID')}</td>
+        `;
+
+        // Update total harga di tampilan
+        document.getElementById("totalHarga").innerText = totalSemua.toLocaleString('id-ID');
+
+        // Kosongkan input setelah tambah
+        document.getElementById("namaBarang").value = "";
+        document.getElementById("hargaBarang").value = "";
+        document.getElementById("jumlahBarang").value = "";
+    }
+</script>
+
+</body>
+</html>
